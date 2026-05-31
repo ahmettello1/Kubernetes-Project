@@ -1,0 +1,34 @@
+Bu proje, Kubernetes temel kavramlarını uygulamalı olarak öğrenmek ve portföyüme eklemek için geliştirdiğim kapsamlı bir Kubernetes uygulamasıdır.
+
+## Proje Özellikleri
+
+- **3 Node** Minikube Cluster (1 Control Plane + 2 Worker)
+- **Namespace Ayrımı**: `test` ve `production` ortamları
+- **RBAC**: Junior ve Senior grupları için detaylı rol yönetimi
+- **Node Taint & Scheduling**: Production pod'larını belirli node'lara yönlendirme
+- **Stateful Application**: 2 replikalı MongoDB StatefulSet
+- **DaemonSet**: Fluentd (Log toplama)
+- **Custom Deployment**: 5 replikalı `ahmet-app` uygulaması
+  - RollingUpdate stratejisi (`maxSurge: 2`)
+  - Liveness & Readiness Probe
+- **Horizontal Pod Autoscaler** (HPA)
+- **Ingress** Controller (Nginx)
+- **ServiceAccount** ile cluster okuma testi
+
+## Kullanılan Teknolojiler
+- Kubernetes v1.32
+- Minikube
+- Docker
+- Nginx Ingress
+
+## Nasıl Çalıştırılır?
+
+```bash
+# Cluster'ı başlat
+minikube start --nodes=3 --driver=docker --memory=6000 --cpus=3
+
+# Tüm kaynakları tek seferde uygula
+kubectl apply -f .
+
+# Ingress için tunnel başlat (ayrı terminalde)
+minikube tunnel
